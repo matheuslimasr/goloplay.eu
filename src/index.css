@@ -1,0 +1,213 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Teko:wght@400;500;600;700&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* 🇵🇹 Portugal Flag Theme - Verde, Vermelho, Dourado */
+    --background: 150 25% 6%;
+    --foreground: 0 0% 98%;
+
+    --card: 150 20% 10%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 150 20% 10%;
+    --popover-foreground: 0 0% 98%;
+
+    /* Verde de Portugal - Cor Primária */
+    --primary: 145 65% 36%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 145 70% 45%;
+
+    /* Vermelho de Portugal - Cor de Destaque */
+    --secondary: 0 72% 50%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Dourado de Portugal - Cor de Acento */
+    --accent: 45 100% 50%;
+    --accent-foreground: 150 25% 6%;
+
+    --muted: 150 15% 15%;
+    --muted-foreground: 150 10% 65%;
+
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 150 15% 18%;
+    --input: 150 15% 18%;
+    --ring: 145 65% 36%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens - Portugal colors */
+    --gradient-hero: linear-gradient(135deg, hsl(145 65% 36% / 0.15), hsl(0 72% 50% / 0.1), hsl(45 100% 50% / 0.05));
+    --gradient-primary: linear-gradient(135deg, hsl(145 65% 36%), hsl(145 65% 28%));
+    --gradient-red: linear-gradient(135deg, hsl(0 72% 50%), hsl(0 72% 42%));
+    --gradient-gold: linear-gradient(135deg, hsl(45 100% 50%), hsl(40 100% 45%));
+    --gradient-portugal: linear-gradient(90deg, hsl(145 65% 36%), hsl(0 72% 50%), hsl(45 100% 50%));
+    --gradient-dark: linear-gradient(180deg, hsl(150 25% 6%), hsl(150 25% 3%));
+    
+    --shadow-glow-green: 0 0 60px hsl(145 65% 36% / 0.4);
+    --shadow-glow-red: 0 0 50px hsl(0 72% 50% / 0.4);
+    --shadow-glow-gold: 0 0 50px hsl(45 100% 50% / 0.4);
+    --shadow-card: 0 20px 40px hsl(0 0% 0% / 0.5);
+
+    --font-display: 'Teko', sans-serif;
+    --font-body: 'Rajdhani', sans-serif;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 150 25% 20%;
+    --sidebar-primary: 145 65% 36%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 150 15% 92%;
+    --sidebar-accent-foreground: 150 25% 15%;
+    --sidebar-border: 150 13% 85%;
+    --sidebar-ring: 145 65% 36%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+}
+
+@layer utilities {
+  .text-gradient-primary {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+
+  .text-gradient-red {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-red);
+  }
+
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-gold);
+  }
+
+  .text-gradient-portugal {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-portugal);
+  }
+
+  .bg-gradient-hero {
+    background-image: var(--gradient-hero);
+  }
+
+  .bg-gradient-primary {
+    background-image: var(--gradient-primary);
+  }
+
+  .bg-gradient-red {
+    background-image: var(--gradient-red);
+  }
+
+  .bg-gradient-gold {
+    background-image: var(--gradient-gold);
+  }
+
+  .bg-gradient-portugal {
+    background-image: var(--gradient-portugal);
+  }
+
+  .bg-gradient-dark {
+    background-image: var(--gradient-dark);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow-green);
+  }
+
+  .shadow-glow-green {
+    box-shadow: var(--shadow-glow-green);
+  }
+
+  .shadow-glow-red {
+    box-shadow: var(--shadow-glow-red);
+  }
+
+  .shadow-glow-gold {
+    box-shadow: var(--shadow-glow-gold);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.8s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 1s ease-out forwards;
+  }
+
+  .border-gradient-portugal {
+    border: 2px solid transparent;
+    background: linear-gradient(var(--background), var(--background)) padding-box,
+                var(--gradient-portugal) border-box;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px hsl(145 65% 36% / 0.4), 0 0 40px hsl(0 72% 50% / 0.2);
+  }
+  50% {
+    box-shadow: 0 0 40px hsl(145 65% 36% / 0.6), 0 0 60px hsl(0 72% 50% / 0.3);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
